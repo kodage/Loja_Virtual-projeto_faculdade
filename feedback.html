@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Envie seu feedback para a loja MGL de impressão 3D. Formulário com validação JavaScript e envio seguro.">
+    <title>MGL | Feedback do Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <!-- Header: logo e navegação simples -->
+        <div class="container">
+            <a href="index.html" class="logo"><img src="imgs/logo.png" alt="MGL | Impressão 3D" loading="lazy"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false"
+                aria-controls="mainNav"><span></span></button>
+            <nav id="mainNav" class="nav">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="cadastro.html">Cadastro</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main: formulário de contato e informações -->
+    <main class="section container">
+        <h1>Feedback</h1>
+        <p>Preencha o formulário para enviar seu feedback.</p>
+        <!-- Formulário de contato: validado por JavaScript (handleContactForm) e armazenado em localStorage -->
+        <form class="form" id="contactForm">
+            <label>Nome</label>
+            <input type="text" name="contactName" required>
+            <label>E-mail</label>
+            <input type="email" name="contactEmail" required>
+            <label>Mensagem</label>
+            <textarea name="contactMessage" rows="5" required></textarea>
+            <p class="form-feedback" id="contactFeedback"></p>
+            <button type="submit" class="button">Enviar</button>
+        </form>
+    </main>
+
+    <footer class="footer container">
+        <p>© 2026 MGL | Impressão 3D</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

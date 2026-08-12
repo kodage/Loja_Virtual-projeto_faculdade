@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Loja virtual MGL de impressão 3D para gamers e geeks. Produtos, feedback e administração em um só lugar.">
+    <title>MGL | Impressão 3D - Loja Virtual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cabeçalho fixo com logotipo e menu de navegação principal -->
+    <header class="header">
+        <!-- Header: logotipo e navegação principal (fixo no topo) -->
+        <div class="container">
+            <a href="index.html" class="logo"><img src="imgs/logo.png" alt="MGL | Impressão 3D" loading="lazy"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false"
+                aria-controls="mainNav"><span></span></button>
+            <nav id="mainNav" class="nav">
+                <a href="index.html">Home</a>
+                <a href="#produtos">Produtos</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="carrinho.html">Carrinho</a>
+                <a href="login.html">Login</a>
+                <a href="cadastro.html">Cadastra-se</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Main: Hero / apresentação da loja -->
+        <section id="home" class="hero container">
+            <h1>Bem-vindo à MGL</h1>
+            <p>Impressão 3D para gamers e geeks</p>
+            <p>Action Figures e Decor Geek de alta Precisão.</p>
+
+            <a href="#produtos" class="button">Ver produtos</a>
+        </section>
+
+        <!-- Admin panel: formulário para adicionar produtos (visível apenas se administrador estiver logado).
+               Validação de campos e upload de imagem são tratados em script.js. -->
+        <section id="admin-panel" class="section container hidden">
+            <h2>Administração</h2>
+            <p>Você está logado como administrador. Adicione produtos e confira o feedback dos usuários.</p>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>Adicionar produto</h3>
+                    <form class="form" id="adminForm">
+                        <label>Nome do produto</label>
+                        <input type="text" name="productName" required>
+                        <label>Descrição</label>
+                        <input type="text" name="productDescription" required>
+                        <label>Preço</label>
+                        <input type="number" name="productPrice" step="0.01" min="0" required>
+                        <label>Imagem</label>
+                        <div class="file-upload">
+                            <label class="file-upload-label" for="productImage">
+                                <span class="file-upload-button">Selecionar arquivo</span>
+                                <span class="file-upload-text" id="fileUploadText">Nenhum arquivo escolhido</span>
+                                <input type="file" id="productImage" name="productImage" accept="image/*" required>
+                            </label>
+                        </div>
+                        <p class="form-footer">Escolha uma imagem do seu dispositivo.</p>
+                        <p class="form-feedback" id="adminFeedback"></p>
+                        <button type="submit" class="button">Adicionar produto</button>
+                    </form>
+                </div>
+                <div class="admin-card feedback-admin-card">
+                    <h3>Feedbacks dos usuários</h3>
+                    <div id="feedbackList" class="feedback-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos: lista de produtos renderizada dinamicamente via JavaScript em #productList -->
+        <section id="produtos" class="section container">
+            <h2>Produtos</h2>
+            <div id="productList" class="produtos-grid"></div>
+        </section>
+
+        <!-- Modal de produto: detalhes exibidos dinamicamente. Acessibilidade (trap focus, Esc) no script.js -->
+        <div id="productModal" class="modal hidden">
+            <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+                <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+                <div class="modal-view">
+                    <img src="" alt="Imagem do produto" class="modal-image" loading="lazy">
+                    <div class="modal-content">
+                        <h3 id="modalProductName"></h3>
+                        <p id="modalProductDesc"></p>
+                        <span id="modalProductPrice"></span>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="button secondary hidden" id="modalEditButton">Editar</button>
+                        <button type="button" class="button danger hidden" id="modalDeleteButton">Excluir</button>
+                    </div>
+                </div>
+                <form class="form modal-form hidden" id="modalEditForm">
+                    <label>Nome</label>
+                    <input type="text" name="editName" required>
+                    <label>Descrição</label>
+                    <textarea name="editDescription" rows="4" required></textarea>
+                    <label>Preço</label>
+                    <input type="number" name="editPrice" step="0.01" min="0" required>
+                    <p class="form-feedback" id="modalEditFeedback"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="button secondary" id="modalCancelEdit">Cancelar</button>
+                        <button type="submit" class="button">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer container">
+        <p>© 2026 MGL | Impressão 3D</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
